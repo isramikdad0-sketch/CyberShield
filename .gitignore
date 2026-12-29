@@ -1,0 +1,27 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Local SQLite scan history database (contains local user scans)
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets & environment variables (for future API integrations like VirusTotal)
+.env
+.streamlit/secrets.toml
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

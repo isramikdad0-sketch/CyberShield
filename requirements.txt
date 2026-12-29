@@ -1,0 +1,9 @@
+# CyberShield Dependencies
+# Core web UI framework
+streamlit>=1.36.0
+
+# Data handling and CSV export
+pandas>=2.2.0
+
+# Interactive dark-themed charts for the SOC Dashboard
+plotly>=5.22.0

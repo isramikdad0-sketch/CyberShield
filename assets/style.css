@@ -1,0 +1,493 @@
+/* ============================================================================
+   CyberShield - Intelligent Phishing URL Detection System
+   Custom SOC-Inspired Dark Cybersecurity Theme for Streamlit
+   ============================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+    --bg-main: #060913;
+    --bg-card: #0D1425;
+    --bg-card-hover: #121C33;
+    --border-subtle: rgba(56, 189, 248, 0.16);
+    --border-purple: rgba(139, 92, 246, 0.25);
+
+    --accent-blue: #38BDF8;
+    --accent-indigo: #3B82F6;
+    --accent-purple: #8B5CF6;
+
+    --risk-low: #10B981;
+    --risk-low-bg: rgba(16, 185, 129, 0.12);
+    --risk-med: #F59E0B;
+    --risk-med-bg: rgba(245, 158, 11, 0.12);
+    --risk-high: #EF4444;
+    --risk-high-bg: rgba(239, 68, 68, 0.12);
+
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+}
+
+/* Global Font & Dark Canvas */
+html, body, [class*="css"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--text-primary);
+}
+
+.stApp {
+    background:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.09) 0%, transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(139, 92, 246, 0.10) 0%, transparent 40%),
+        linear-gradient(180deg, #060913 0%, #090E1D 55%, #060913 100%);
+    color: var(--text-primary);
+}
+
+/* Main container spacing */
+.block-container {
+    padding-top: 1.6rem;
+    padding-bottom: 3rem;
+    max-width: 1220px;
+}
+
+/* Hide default Streamlit chrome while keeping sidebar toggle */
+#MainMenu { visibility: hidden; }
+footer { visibility: hidden; }
+header { background: transparent !important; }
+
+/* Sidebar styling */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #0A1020 0%, #070B16 100%);
+    border-right: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+[data-testid="stSidebar"] .stRadio > label {
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+}
+
+[data-testid="stSidebar"] div[role="radiogroup"] > label {
+    padding: 0.62rem 0.85rem;
+    margin-bottom: 0.25rem;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+    background: transparent;
+}
+
+[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {
+    background: rgba(56, 189, 248, 0.08);
+    border-color: rgba(56, 189, 248, 0.2);
+}
+
+[data-testid="stSidebar"] div[role="radiogroup"] > label[data-baseweb="radio"] > div:first-child {
+    display: none;
+}
+
+[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {
+    background: linear-gradient(90deg, rgba(59, 130, 246, 0.22), rgba(139, 92, 246, 0.16));
+    border-color: rgba(56, 189, 248, 0.4);
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.12);
+}
+
+/* Smooth fade-in animation */
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cs-animate {
+    animation: fadeSlideUp 0.35s ease-out both;
+}
+
+/* Hero Banner */
+.cs-hero {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(17, 24, 52, 0.85));
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.25rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.32);
+}
+
+.cs-hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #38BDF8, #3B82F6, #8B5CF6);
+}
+
+.cs-hero-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #38BDF8;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 0.65rem;
+}
+
+.cs-hero h1 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    margin: 0 0 0.35rem 0;
+    background: linear-gradient(90deg, #F8FAFC, #7DD3FC, #C4B5FD);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+
+.cs-hero p {
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    margin: 0;
+    max-width: 780px;
+}
+
+/* KPI Metric Cards */
+.cs-kpi-card {
+    background: linear-gradient(145deg, #0E1629, #0A1020);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 14px;
+    padding: 1.15rem 1.25rem;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.cs-kpi-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(56, 189, 248, 0.35);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.cs-kpi-top-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+}
+
+.cs-kpi-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin-bottom: 0.45rem;
+}
+
+.cs-kpi-value {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 0.25rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.cs-kpi-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Glass Cards */
+.cs-card {
+    background: rgba(13, 20, 37, 0.88);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 14px;
+    padding: 1.2rem 1.35rem;
+    margin-bottom: 1rem;
+}
+
+.cs-card-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 0.65rem 0;
+}
+
+/* Risk Result Banner */
+.cs-result-banner {
+    border-radius: 16px;
+    padding: 1.4rem 1.5rem;
+    margin: 0.75rem 0 1rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+.cs-result-low {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(13, 20, 37, 0.96));
+    border: 1px solid rgba(16, 185, 129, 0.45);
+}
+
+.cs-result-suspicious {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(13, 20, 37, 0.96));
+    border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.cs-result-high {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.18), rgba(13, 20, 37, 0.96));
+    border: 1px solid rgba(239, 68, 68, 0.5);
+}
+
+.cs-pill {
+    display: inline-block;
+    padding: 0.28rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.cs-pill-low {
+    background: var(--risk-low-bg);
+    color: #34D399;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.cs-pill-suspicious {
+    background: var(--risk-med-bg);
+    color: #FBBF24;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.cs-pill-high {
+    background: var(--risk-high-bg);
+    color: #F87171;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+/* URL Monospace Code Box */
+.cs-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: rgba(6, 9, 19, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.84rem;
+    color: #BAE6FD;
+    word-break: break-all;
+}
+
+/* Rule Finding Cards */
+.cs-rule-card {
+    background: rgba(13, 20, 37, 0.92);
+    border-radius: 12px;
+    padding: 0.95rem 1.15rem;
+    margin-bottom: 0.7rem;
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-left: 4px solid var(--accent-blue);
+    transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.cs-rule-card:hover {
+    transform: translateX(2px);
+}
+
+.cs-rule-high { border-left-color: var(--risk-high); }
+.cs-rule-medium { border-left-color: var(--risk-med); }
+.cs-rule-low { border-left-color: #38BDF8; }
+.cs-rule-pass { border-left-color: var(--risk-low); opacity: 0.88; }
+
+.cs-rule-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+}
+
+.cs-rule-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+.cs-rule-score {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+}
+
+.cs-rule-desc {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin-bottom: 0.35rem;
+}
+
+.cs-rule-meta {
+    font-size: 0.81rem;
+    color: #93C5FD;
+    font-family: 'JetBrains Mono', monospace;
+    word-break: break-word;
+}
+
+/* URL Anatomy Grid */
+.cs-anatomy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 0.7rem;
+    margin-top: 0.5rem;
+}
+
+.cs-anatomy-item {
+    background: rgba(6, 9, 19, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-radius: 10px;
+    padding: 0.65rem 0.8rem;
+}
+
+.cs-anatomy-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+}
+
+.cs-anatomy-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.84rem;
+    color: #E2E8F0;
+    word-break: break-all;
+}
+
+/* Disclaimer Banner */
+.cs-disclaimer {
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    font-size: 0.84rem;
+    color: #DDD6FE;
+    margin: 0.8rem 0;
+}
+
+/* Architecture Flow Boxes */
+.cs-arch-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    margin: 1rem 0;
+}
+
+.cs-arch-box {
+    background: linear-gradient(145deg, #101A33, #0B1224);
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+    min-width: 155px;
+    text-align: center;
+}
+
+.cs-arch-box strong {
+    display: block;
+    color: #38BDF8;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88rem;
+    margin-bottom: 0.2rem;
+}
+
+.cs-arch-box span {
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+}
+
+.cs-arch-arrow {
+    color: #8B5CF6;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* Primary Buttons */
+.stButton > button[kind="primary"] {
+    background: linear-gradient(90deg, #2563EB, #7C3AED);
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 0.55rem 1.2rem;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.32);
+}
+
+.stButton > button[kind="primary"]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 22px rgba(124, 58, 237, 0.42);
+}
+
+.stButton > button[kind="secondary"] {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #E2E8F0;
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.stButton > button[kind="secondary"]:hover {
+    border-color: rgba(56, 189, 248, 0.45);
+    color: #38BDF8;
+}
+
+/* Inputs */
+.stTextInput > div > div > input {
+    background: #0A1020 !important;
+    border: 1px solid rgba(56, 189, 248, 0.28) !important;
+    border-radius: 10px !important;
+    color: #F8FAFC !important;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.92rem;
+    padding: 0.65rem 0.9rem;
+}
+
+.stTextInput > div > div > input:focus {
+    border-color: #38BDF8 !important;
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2) !important;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .block-container {
+        padding-left: 0.9rem;
+        padding-right: 0.9rem;
+    }
+    .cs-hero h1 {
+        font-size: 1.45rem;
+    }
+    .cs-kpi-value {
+        font-size: 1.6rem;
+    }
+    .cs-arch-arrow {
+        display: none;
+    }
+}
